@@ -1207,7 +1207,17 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
       <p id="tvcMeta" style="opacity:.85;line-height:1.7"></p>
       <p style="margin:20px 0 8px"><a id="tvcDownload" class="btn gold small" href="#" download aria-label="下載今日經文卡圖片">⬇ 下載經文卡圖片</a></p>
       <p style="opacity:.85;margin:0 0 14px">撳掣即下載 PNG 圖片，可保存或分享；手機亦可長按右邊圖片保存。</p>
-      <div id="tvcRecent" style="opacity:.9;line-height:1.8"></div></div>
+      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,233,189,.45);border-radius:18px;padding:16px;margin:16px 0">
+        <label for="tvcDatePick" style="display:block;font-size:20px;font-weight:700;color:#ffe9bd;margin-bottom:10px">過往經文回顧 · 揀日期</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button type="button" id="tvcPrev" class="btn glass small" aria-label="睇前一日經文">← 前一日</button>
+          <input type="date" id="tvcDatePick" aria-label="選擇經文日期" style="font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #ffe9bd;background:#fff;color:#16264d">
+          <button type="button" id="tvcNext" class="btn glass small" aria-label="睇後一日經文">後一日 →</button>
+          <button type="button" id="tvcToday" class="btn gold small">返去今日</button>
+        </div>
+        <p id="tvcPickMsg" role="status" aria-live="polite" style="margin:10px 0 0;opacity:.92"></p>
+      </div>
+      <div id="tvcRecent" style="opacity:.95;line-height:1.8"></div></div>
       <img id="tvcImg" alt="" style="width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:20px;justify-self:center" loading="lazy">
     </div></div></section>
 
@@ -5006,32 +5016,90 @@ window.ML_SCHED_DESC_I18N={
 
 </script>
 <script>
-fetch("daily-verse/index.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
- const es=(j.entries||[]).slice(0,7),e=es[0];if(!e)return;
- const d=new Date(e.date+"T00:00:00+08:00");
- document.getElementById("tvcDate").textContent=d.toLocaleDateString("zh-HK",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
- document.getElementById("tvcVerse").textContent="「"+e.verse+"」";
- document.getElementById("tvcRef").textContent="— "+e.reference;
- document.getElementById("tvcMeta").innerHTML="譯本："+e.translation+"<br>圖來源："+e.image_source+"<br>來源：<a style='color:#ffe9bd' href='"+e.source_url+"' target='_blank' rel='noopener'>"+e.source+"</a>";
- const img=document.getElementById("tvcImg");img.src=e.image;img.alt=e.image_alt||"今日經文卡";
- const dl=document.getElementById("tvcDownload");
- if(dl){dl.href=e.image;dl.setAttribute("download","晨光傳播-今日經文卡-"+e.date+".svg");
-  dl.addEventListener("click",async ev=>{ev.preventDefault();const label=dl.textContent;dl.textContent="準備下載中…";
-   try{const r=await fetch(e.image,{cache:"no-store"});if(!r.ok)throw new Error("fetch");
-    const url=URL.createObjectURL(await r.blob());const im=new Image();
-    await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=url;});
-    const c=document.createElement("canvas");c.width=1080;c.height=1350;
-    c.getContext("2d").drawImage(im,0,0,1080,1350);URL.revokeObjectURL(url);
-    const png=await new Promise(res=>c.toBlob(res,"image/png"));if(!png)throw new Error("png");
-    const a=document.createElement("a");a.href=URL.createObjectURL(png);
-    a.download="晨光傳播-今日經文卡-"+e.date+".png";document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);dl.textContent="✓ 已下載，再撳可重新下載";
-   }catch(err){const a=document.createElement("a");a.href=e.image;
-    a.download="晨光傳播-今日經文卡-"+e.date+".svg";document.body.appendChild(a);a.click();a.remove();
-    dl.textContent=label;}
-  });}
- document.getElementById("tvcRecent").innerHTML="<strong>最近7日</strong><br>"+es.map(x=>x.date+" · "+x.reference).join("<br>");
-}).catch(()=>{document.getElementById("tvcDate").textContent="今日經文卡暫時載入唔到，請稍後再試。";});
+(function(){
+ const $=id=>document.getElementById(id);
+ let entries=[],current=null,followingToday=true;
+ const hktToday=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const fmt=ds=>new Date(ds+"T00:00:00+08:00").toLocaleDateString("zh-HK",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+ function show(e,msg){
+  if(!e)return;current=e;
+  const isToday=e.date===hktToday();
+  $("tvcDate").textContent=fmt(e.date)+(isToday?" · 今日經文":(e.date<hktToday()?" · 過往經文回顧":" · 經文卡"));
+  $("tvcVerse").textContent="「"+e.verse+"」";
+  $("tvcRef").textContent="— "+e.reference;
+  const meta=$("tvcMeta");meta.textContent="";
+  meta.append("譯本："+(e.translation||""));meta.append(document.createElement("br"));
+  meta.append("圖來源："+(e.image_source||""));meta.append(document.createElement("br"));
+  meta.append("來源：");
+  if(e.source_url){const a=document.createElement("a");a.href=e.source_url;a.target="_blank";a.rel="noopener";a.style.color="#ffe9bd";a.textContent=e.source||e.source_url;meta.append(a);}
+  else meta.append(e.source||"");
+  const img=$("tvcImg");img.src=e.image;img.alt=e.image_alt||("經文卡 "+e.reference);
+  const dl=$("tvcDownload");dl.href=e.image;dl.setAttribute("download","晨光傳播-經文卡-"+e.date+".svg");
+  dl.setAttribute("aria-label","下載 "+e.date+" 經文卡圖片");
+  const pick=$("tvcDatePick");pick.value=e.date;
+  if(entries.length){pick.min=entries[entries.length-1].date;pick.max=entries[0].date;}
+  const i=entries.indexOf(e);
+  $("tvcPrev").disabled=i>=entries.length-1;$("tvcNext").disabled=i<=0;
+  $("tvcPrev").style.opacity=$("tvcPrev").disabled?.45:1;$("tvcNext").style.opacity=$("tvcNext").disabled?.45:1;
+  $("tvcPickMsg").textContent=msg||("而家睇緊 "+e.date+" · "+e.reference+"。每日自動更新，今日經文會自動顯示。");
+  document.querySelectorAll("[data-tvc-date]").forEach(b=>{
+    const on=b.dataset.tvcDate===e.date;b.setAttribute("aria-current",on?"date":"false");
+    b.style.background=on?"#ffe9bd":"rgba(255,255,255,.14)";b.style.color=on?"#16264d":"#fff";b.style.fontWeight=on?"700":"400";});
+  try{const u=new URL(location.href);u.searchParams.set("verse",e.date);history.replaceState(null,"",u);}catch(err){}
+ }
+ function renderList(){
+  const box=$("tvcRecent");box.textContent="";
+  const h=document.createElement("strong");h.textContent="全部經文回顧（"+entries.length+" 日，撳日期即睇）";box.append(h,document.createElement("br"));
+  const list=document.createElement("div");list.style.cssText="display:flex;flex-wrap:wrap;gap:8px;max-height:220px;overflow:auto;padding:4px 0";
+  entries.forEach(e=>{const b=document.createElement("button");b.type="button";b.dataset.tvcDate=e.date;
+    b.textContent=e.date+" · "+e.reference;b.setAttribute("aria-label","睇 "+e.date+" 經文 "+e.reference);
+    b.style.cssText="font-size:16px;padding:9px 12px;border-radius:999px;border:1px solid rgba(255,233,189,.7);cursor:pointer";
+    b.addEventListener("click",()=>{followingToday=e.date===hktToday();show(e);});list.append(b);});
+  box.append(list);
+ }
+ function pickByDate(ds){
+  const e=entries.find(x=>x.date===ds);
+  if(e){followingToday=ds===hktToday();show(e);return;}
+  const nearest=entries.slice().sort((a,b)=>Math.abs(Date.parse(a.date)-Date.parse(ds))-Math.abs(Date.parse(b.date)-Date.parse(ds)))[0];
+  $("tvcPickMsg").textContent=ds+" 未有經文卡（經文卡由 "+entries[entries.length-1].date+" 開始每日更新）。最接近係 "+nearest.date+" · "+nearest.reference+"，已為你顯示。";
+  followingToday=false;show(nearest,$("tvcPickMsg").textContent);
+ }
+ async function load(first){
+  const r=await fetch("daily-verse/index.json",{cache:"no-store"});if(!r.ok)throw new Error("load");
+  const j=await r.json();
+  entries=(j.entries||[]).filter(e=>e&&e.date&&e.verse).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!entries.length)throw new Error("empty");
+  renderList();
+  if(first){
+    const q=new URLSearchParams(location.search).get("verse");
+    if(q&&entries.some(e=>e.date===q)){followingToday=q===hktToday();show(entries.find(e=>e.date===q));}
+    else{const t=hktToday();const e=entries.find(x=>x.date===t)||entries.find(x=>x.date<t)||entries[0];followingToday=true;show(e);}
+  }else if(followingToday){
+    const t=hktToday();const e=entries.find(x=>x.date===t)||entries[0];
+    if(!current||e.date!==current.date)show(e,"已自動更新到最新經文："+e.date+" · "+e.reference);
+  }
+ }
+ $("tvcDatePick").addEventListener("change",ev=>{if(ev.target.value)pickByDate(ev.target.value);});
+ $("tvcPrev").addEventListener("click",()=>{const i=entries.indexOf(current);if(i<entries.length-1){followingToday=false;show(entries[i+1]);}});
+ $("tvcNext").addEventListener("click",()=>{const i=entries.indexOf(current);if(i>0){followingToday=entries[i-1].date===hktToday();show(entries[i-1]);}});
+ $("tvcToday").addEventListener("click",()=>{followingToday=true;const t=hktToday();show(entries.find(x=>x.date===t)||entries[0]);});
+ const dl=$("tvcDownload");
+ dl.addEventListener("click",async ev=>{if(!current)return;ev.preventDefault();const e=current;const label=dl.textContent;dl.textContent="準備下載中…";
+  try{const r=await fetch(e.image,{cache:"no-store"});if(!r.ok)throw new Error("fetch");
+   const url=URL.createObjectURL(await r.blob());const im=new Image();
+   await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=url;});
+   const c=document.createElement("canvas");c.width=1080;c.height=1350;
+   c.getContext("2d").drawImage(im,0,0,1080,1350);URL.revokeObjectURL(url);
+   const png=await new Promise(res=>c.toBlob(res,"image/png"));if(!png)throw new Error("png");
+   const a=document.createElement("a");a.href=URL.createObjectURL(png);
+   a.download="晨光傳播-經文卡-"+e.date+".png";document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(a.href),4000);dl.textContent="✓ 已下載，再撳可重新下載";
+  }catch(err){const a=document.createElement("a");a.href=e.image;
+   a.download="晨光傳播-經文卡-"+e.date+".svg";document.body.appendChild(a);a.click();a.remove();dl.textContent=label;}
+ });
+ load(true).catch(()=>{$("tvcDate").textContent="經文卡暫時載入唔到，請稍後再試。";});
+ setInterval(()=>{load(false).catch(()=>{});},30*60*1000);
+})();
 </script>
 </body>
 </html>
