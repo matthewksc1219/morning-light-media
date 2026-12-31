@@ -1198,6 +1198,17 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
   </div>
 
 
+  <section id="today-verse-card" aria-label="今日經文卡"><div class="wrap">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center;background:linear-gradient(135deg,#16264d,#7a4a6d);color:#fff;border-radius:28px;padding:32px;margin:28px 0">
+      <div><div class="eyebrow" style="color:#ffe9bd">今日經文卡 · Daily Verse</div>
+      <p id="tvcDate" style="opacity:.9">載入中…</p>
+      <p id="tvcVerse" style="font-size:clamp(28px,4vw,44px);line-height:1.5;font-weight:700"></p>
+      <p id="tvcRef" style="color:#ffe9bd;font-size:20px"></p>
+      <p id="tvcMeta" style="opacity:.85;line-height:1.7"></p>
+      <div id="tvcRecent" style="opacity:.9;line-height:1.8"></div></div>
+      <img id="tvcImg" alt="" style="width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:20px;justify-self:center" loading="lazy">
+    </div></div></section>
+
   <section id="promo" aria-label="晨光傳播頻道宣傳片" data-i18n-aria="aria_trailer"><div class="wrap">
     <div class="promo-grid">
       <div class="promo-copy rv">
@@ -2485,6 +2496,13 @@ function devDate(){
 }
 async function renderDevotion(){
   const d=devDate();
+  if(devOffset===0){try{const r=await fetch("daily-verse/index.json",{cache:"no-store"});if(r.ok){const j=await r.json();const e=(j.entries||[])[0];const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    if(e&&e.date===iso){$("#devDate").textContent=d.toLocaleDateString("zh-HK",{year:"numeric",month:"long",day:"numeric",weekday:"long"})+" · 今日經文卡";
+    $("#devVerse").textContent="「"+e.verse+"」";$("#devRef").textContent="— "+e.reference+"（"+e.translation+"）";
+    $("#devReflect").textContent="舊事已過，都變成新的了——新一年將到，邊件舊事你想交畀神，重新開始？";
+    $("#devPrayer").textContent="主啊，多謝祢使我成為新造的人。幫助我放下舊事，迎接祢畀我嘅新開始。阿們。";
+    const bd=$("#bibleDaily");if(bd){bd.textContent="「"+e.verse+"」";$("#bibleDailyRef").textContent=e.reference;}
+    return;}}}catch(err){}}
   const start=new Date(d.getFullYear(),0,0);
   const doy=Math.floor((d-start)/864e5);
   const ref=DAILY365[(doy-1)%365];
@@ -4984,6 +5002,18 @@ window.ML_SCHED_DESC_I18N={
   });
 })();
 
+</script>
+<script>
+fetch("daily-verse/index.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+ const es=(j.entries||[]).slice(0,7),e=es[0];if(!e)return;
+ const d=new Date(e.date+"T00:00:00+08:00");
+ document.getElementById("tvcDate").textContent=d.toLocaleDateString("zh-HK",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+ document.getElementById("tvcVerse").textContent="「"+e.verse+"」";
+ document.getElementById("tvcRef").textContent="— "+e.reference;
+ document.getElementById("tvcMeta").innerHTML="譯本："+e.translation+"<br>圖來源："+e.image_source+"<br>來源：<a style='color:#ffe9bd' href='"+e.source_url+"' target='_blank' rel='noopener'>"+e.source+"</a>";
+ const img=document.getElementById("tvcImg");img.src=e.image;img.alt=e.image_alt||"今日經文卡";
+ document.getElementById("tvcRecent").innerHTML="<strong>最近7日</strong><br>"+es.map(x=>x.date+" · "+x.reference).join("<br>");
+}).catch(()=>{document.getElementById("tvcDate").textContent="今日經文卡暫時載入唔到，請稍後再試。";});
 </script>
 </body>
 </html>
