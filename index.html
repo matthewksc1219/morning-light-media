@@ -1124,6 +1124,20 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== 2027 基督教節期節目表 ===== */
+.fest-group{margin:30px 0 12px;font-size:1.25rem;color:var(--gold2);letter-spacing:.04em}
+.fest-list{display:grid;gap:10px}
+.fest-row{display:grid;grid-template-columns:210px 1fr auto;gap:16px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 20px}
+.fest-row.next{border-color:var(--gold);background:linear-gradient(135deg,rgba(240,168,60,.16),var(--panel) 55%);
+  box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.fest-date{font-weight:900;color:var(--gold2);line-height:1.5}
+.fest-row h3{font-size:1.12em}
+.fest-row p{color:var(--muted);margin:2px 0 0}
+.fest-st{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:680px){.fest-row{grid-template-columns:1fr auto;gap:6px 12px;padding:14px 16px}
+  .fest-date{grid-column:1/-1}.fest-st{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -1135,7 +1149,7 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
       <span><b>晨光傳播</b><span class="en">MORNING LIGHT MEDIA</span></span>
     </a>
     <nav class="main" aria-label="主要選單" data-i18n-aria="nav_aria">
-      <a href="#launch" data-i18n="nav_schedule">節目表</a><a href="#christmas" data-i18n="nav_christmas">聖誕特輯</a><a href="#series" data-i18n="nav_library">節目庫</a><a href="#stories" data-i18n="nav_stories">見證故事</a><a href="#devotion" data-i18n="nav_devotion">每日靈修</a>
+      <a href="#launch" data-i18n="nav_schedule">節目表</a><a href="#christmas" data-i18n="nav_christmas">聖誕特輯</a><a href="#festivals" data-i18n="nav_festivals">節期節目表</a><a href="#series" data-i18n="nav_library">節目庫</a><a href="#stories" data-i18n="nav_stories">見證故事</a><a href="#devotion" data-i18n="nav_devotion">每日靈修</a>
       <a href="#bible" data-i18n="nav_bible">網上聖經</a><a href="#prayer" data-i18n="nav_prayer">代禱牆</a><a href="#about" data-i18n="nav_about">關於我們</a>
     </nav>
     <div class="tools">
@@ -1322,6 +1336,148 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
           </div>
         </article>
       </div>
+    </div>
+  </div></section>
+
+  <section id="festivals" aria-label="2027基督教節期節目表" data-i18n-aria="aria_festivals"><div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow" data-i18n="fest_eyebrow">節期節目表 Festivals 2027</div><h2 data-i18n="fest_h2">2027 基督教節期節目表</h2></div>
+      <p class="sub" data-i18n="fest_sub">《耶穌生平》節期特別系列同特別篇，跟住教會年曆行：節期特備時段晚上 7 點（香港時間），唔撞常規系列。每個節期提前 14 日完成製作、提前 7 日排程，質檢通過先自動上載。狀態老實標示——未播出嘅唔會寫「已上載」。</p>
+    </div>
+    <h3 class="fest-group" data-i18n="fest_g1">主顯期</h3>
+    <div class="fest-list">
+      <article class="fest-row next">
+        <div class="fest-date" data-i18n="fest_d0">1月6日（星期三）19:00</div>
+        <div><h3 data-i18n="fest_t0">主顯節</h3><p data-i18n="fest_p0">《耶穌生平》EP04《東方博士尋星》・馬太福音 2:1–12</p></div>
+        <div class="fest-st"><span class="status live" data-i18n="fest_next">最近節期</span> <span class="status making" data-i18n="fest_making">製作中</span></div>
+      </article>
+      <article class="fest-row next">
+        <div class="fest-date" data-i18n="fest_d1">1月10日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t1">主受洗日</h3><p data-i18n="fest_p1">《耶穌生平》EP05《約旦河的聲音》・馬太福音 3:13–17</p></div>
+        <div class="fest-st"><span class="status live" data-i18n="fest_next">最近節期</span> <span class="status making" data-i18n="fest_making">製作中</span></div>
+      </article>
+    </div>
+    <h3 class="fest-group" data-i18n="fest_g2">大齋期</h3>
+    <div class="fest-list">
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d2">2月10日（星期三）19:00</div>
+        <div><h3 data-i18n="fest_t2">聖灰日・大齋期開始</h3><p data-i18n="fest_p2">特別篇《曠野四十日》・馬太福音 4:1–11</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d3">2月14、21、28日，3月7、14日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t3">大齋期五個主日</h3><p data-i18n="fest_p3">大齋期反思短篇 ×5（每主日一集）</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+    </div>
+    <h3 class="fest-group" data-i18n="fest_g3">聖週與復活節</h3>
+    <div class="fest-list">
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d4">3月21日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t4">棕枝主日</h3><p data-i18n="fest_p4">《王進耶路撒冷》・馬太福音 21:1–11</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d5">3月25日（星期四）19:00</div>
+        <div><h3 data-i18n="fest_t5">設立聖餐日</h3><p data-i18n="fest_p5">《最後晚餐》・路加福音 22:14–20／約翰福音 13</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d6">3月26日（星期五）19:00</div>
+        <div><h3 data-i18n="fest_t6">受難日</h3><p data-i18n="fest_p6">《十架上的愛》・路加福音 23:26–49</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d7">3月27日（星期六）19:00</div>
+        <div><h3 data-i18n="fest_t7">聖週六</h3><p data-i18n="fest_p7">《等候的安息日》・馬太福音 27:57–66</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d8">3月28日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t8">復活節</h3><p data-i18n="fest_p8">《空墳墓的清晨》・馬太福音 28:1–10</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+    </div>
+    <h3 class="fest-group" data-i18n="fest_g4">升天・五旬・家庭特備</h3>
+    <div class="fest-list">
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d9">5月6日（星期四）19:00</div>
+        <div><h3 data-i18n="fest_t9">升天節</h3><p data-i18n="fest_p9">《祂必再來》・使徒行傳 1:1–11</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d10">5月9日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t10">母親節家庭特備</h3><p data-i18n="fest_p10">家庭特備節目（題目籌備中）</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d11">5月16日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t11">五旬節</h3><p data-i18n="fest_p11">《聖靈降臨》・使徒行傳 2:1–41</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d12">5月23日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t12">三一主日</h3><p data-i18n="fest_p12">三一主日特別篇・馬太福音 28:16–20</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d13">6月20日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t13">父親節家庭特備</h3><p data-i18n="fest_p13">家庭特備節目（題目籌備中）</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+    </div>
+    <h3 class="fest-group" data-i18n="fest_g5">秋冬節期・將臨期・聖誕</h3>
+    <div class="fest-list">
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d14">10月31日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t14">宗教改革紀念日</h3><p data-i18n="fest_p14">宗教改革紀念特別篇（題目籌備中）</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d15">11月1日（星期一）19:00</div>
+        <div><h3 data-i18n="fest_t15">諸聖日</h3><p data-i18n="fest_p15">諸聖日特別篇・希伯來書 12:1</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d16">11月21日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t16">基督君王主日</h3><p data-i18n="fest_p16">基督君王主日特別篇（題目籌備中）</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d17">11月28日，12月5、12、19日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t17">將臨期四個主日</h3><p data-i18n="fest_p17">將臨期四部曲：盼望／平安／喜樂／愛</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d18">12月24日（星期五）19:00</div>
+        <div><h3 data-i18n="fest_t18">平安夜</h3><p data-i18n="fest_p18">平安夜特備・路加福音 2:1–20</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d19">12月25日（星期六）19:00</div>
+        <div><h3 data-i18n="fest_t19">聖誕節</h3><p data-i18n="fest_p19">聖誕特備・路加福音 2</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d20">12月26日（星期日）19:00</div>
+        <div><h3 data-i18n="fest_t20">聖誕後主日</h3><p data-i18n="fest_p20">聖誕後主日特別篇（題目籌備中）</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d21">12月31日（星期五）19:00</div>
+        <div><h3 data-i18n="fest_t21">除夕感恩</h3><p data-i18n="fest_p21">除夕感恩特備（題目籌備中）</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+      <article class="fest-row">
+        <div class="fest-date" data-i18n="fest_d22">2028年1月1日（星期六）19:00</div>
+        <div><h3 data-i18n="fest_t22">新年</h3><p data-i18n="fest_p22">新年祝福特備（題目籌備中）</p></div>
+        <div class="fest-st"><span class="status prep" data-i18n="fest_prep">籌備中</span></div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:18px" data-i18n="fest_note">日期按西方教會曆（香港主流）；主顯節按 1 月 6 日正日播出。節目題目同經文如有調整，會喺呢度更新；播出後會標示「已公開」。</p>
+    <div class="share-row" style="margin-top:14px">
+      <a class="btn gold small" href="#christmas" data-i18n="fest_xmas_btn">重溫聖誕特輯 EP01–03</a>
+      <a class="btn yt small" href="https://www.youtube.com/@MorningLightMediaHK" target="_blank" rel="noopener" data-i18n="yt_channel_arrow">▶ YouTube 頻道</a>
     </div>
   </div></section>
 
@@ -2116,7 +2272,7 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
       </div>
       <div>
         <h3 data-i18n="foot_links">快速連結</h3>
-        <a href="#launch">開台節目表</a><br><a href="#christmas">聖誕特輯專區（3 集已公開）</a><br><a href="#plan365">365日讀經之旅</a><br><a href="#series">節目庫（九大系列）</a><br><a href="#progress">製作進度</a><br>
+        <a href="#launch">開台節目表</a><br><a href="#christmas">聖誕特輯專區（3 集已公開）</a><br><a href="#festivals">2027 基督教節期節目表</a><br><a href="#plan365">365日讀經之旅</a><br><a href="#series">節目庫（九大系列）</a><br><a href="#progress">製作進度</a><br>
         <a href="#figures">聖經人物圖鑑</a><br><a href="#zones">節期／家庭／少年／長者專區</a><br>
         <a href="#stories">見證故事</a><br><a href="#devotion">每日金句</a><br>
         <a href="#speedread">聖經速讀（每日 07:00）</a><br><a href="#bible">網上聖經（三譯本全本）</a><br><a href="#events">活動資訊</a><br>
@@ -2154,6 +2310,7 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
   <a href="#launch"><span class="ic" aria-hidden="true">◷</span><span class="full" data-i18n="fn_schedule">節目表</span><span class="short" data-i18n="fn_schedule_s">節目表</span></a>
   <a href="#series"><span class="ic" aria-hidden="true">▦</span><span class="full" data-i18n="fn_series">系列</span><span class="short" data-i18n="fn_series_s">系列</span></a>
   <a href="#christmas"><span class="ic" aria-hidden="true">★</span><span class="full" data-i18n="fn_xmas">聖誕特輯</span><span class="short" data-i18n="fn_xmas_s">聖誕</span></a>
+  <a href="#festivals"><span class="ic" aria-hidden="true">✧</span><span class="full" data-i18n="fn_fest">節期</span><span class="short" data-i18n="fn_fest_s">節期</span></a>
   <a href="#bible"><span class="ic" aria-hidden="true">✦</span><span class="full" data-i18n="fn_bible">網上聖經</span><span class="short" data-i18n="fn_bible_s">聖經</span></a>
   <a href="#devotion"><span class="ic" aria-hidden="true">☀</span><span class="full" data-i18n="fn_verse">每日金句</span><span class="short" data-i18n="fn_verse_s">金句</span></a>
   <a href="#about"><span class="ic" aria-hidden="true">◎</span><span class="full" data-i18n="fn_about">關於</span><span class="short" data-i18n="fn_about_s">關於</span></a>
@@ -4034,7 +4191,7 @@ document.addEventListener("click",e=>{
 
 /* ===== 第二輪：導航目前位置高亮 ===== */
 (function(){
-  const map={christmas:"#christmas",launch:"#launch",series:"#series",stories:"#series",progress:"#series",figures:"#series",
+  const map={christmas:"#christmas",festivals:"#festivals",launch:"#launch",series:"#series",stories:"#series",progress:"#series",figures:"#series",
     zones:"#series",mylist:"#series",devotion:"#devotion",speedread:"#bible",
     bible:"#bible",prayer:"#about",events:"#about",support:"#about",about:"#about",home:"#home"};
   const links=$$("nav.main a, .floatnav a[href^='#']");
@@ -4601,6 +4758,7 @@ fn_xmas:{hans:"圣诞特辑",en:"Christmas"},fn_xmas_s:{hans:"圣诞",en:"Xmas"}
 fn_bible:{hans:"网上圣经",en:"Online Bible"},fn_bible_s:{hans:"圣经",en:"Bible"},
 fn_verse:{hans:"每日金句",en:"Daily Verse"},fn_verse_s:{hans:"金句",en:"Verse"},
 fn_about:{hans:"关于",en:"About"},fn_about_s:{hans:"关于",en:"About"},
+ nav_festivals:{hans:"节期节目表",en:"Festivals"},fn_fest:{hans:"节期",en:"Festivals"},fn_fest_s:{hans:"节期",en:"Fest."},aria_festivals:{hans:"2027基督教节期节目表",en:"2027 Christian festival schedule"},fest_eyebrow:{hans:"节期节目表 Festivals 2027",en:"Festival Schedule 2027"},fest_h2:{hans:"2027 基督教节期节目表",en:"2027 Christian Festival Schedule"},fest_sub:{hans:"《耶稣生平》节期特别系列与特别篇，跟随教会年历：节期特备时段晚上 7 点（香港时间），不与常规系列相撞。每个节期提前 14 日完成制作、提前 7 日排程，质检通过才自动上载。状态如实标示——未播出的不会写「已上载」。",en:"“The Life of Jesus” seasonal episodes and specials follow the church year, airing at 19:00 HKT so they never clash with regular series. Each festival programme is finished 14 days ahead and scheduled 7 days ahead, uploaded automatically only after QC. Statuses are honest — nothing unreleased is marked as uploaded."},fest_next:{hans:"最近节期",en:"Coming next"},fest_making:{hans:"制作中",en:"In production"},fest_prep:{hans:"筹备中",en:"In preparation"},fest_note:{hans:"日期按西方教会历（香港主流）；主显节按 1 月 6 日正日播出。节目题目与经文如有调整，会在此更新；播出后会标示「已公开」。",en:"Dates follow the Western church calendar (mainstream in Hong Kong); Epiphany airs on 6 January itself. Titles and passages may be updated here; episodes will be marked public once released."},fest_xmas_btn:{hans:"重温圣诞特辑 EP01–03",en:"Watch Christmas EP01–03"},fest_g1:{hans:"主显期",en:"Epiphany season"},fest_g2:{hans:"大斋期",en:"Lent"},fest_g3:{hans:"圣周与复活节",en:"Holy Week & Easter"},fest_g4:{hans:"升天・五旬・家庭特备",en:"Ascension, Pentecost & family specials"},fest_g5:{hans:"秋冬节期・将临期・圣诞",en:"Autumn festivals, Advent & Christmas"},fest_d0:{hans:"1月6日（星期三）19:00",en:"Wed 6 Jan · 19:00"},fest_t0:{hans:"主显节",en:"Epiphany"},fest_p0:{hans:"《耶稣生平》EP04《东方博士寻星》・马太福音 2:1–12",en:"“The Life of Jesus” EP04 “The Magi Follow the Star” · Matthew 2:1–12"},fest_d1:{hans:"1月10日（星期日）19:00",en:"Sun 10 Jan · 19:00"},fest_t1:{hans:"主受洗日",en:"Baptism of the Lord"},fest_p1:{hans:"《耶稣生平》EP05《约旦河的声音》・马太福音 3:13–17",en:"“The Life of Jesus” EP05 “A Voice at the Jordan” · Matthew 3:13–17"},fest_d2:{hans:"2月10日（星期三）19:00",en:"Wed 10 Feb · 19:00"},fest_t2:{hans:"圣灰日・大斋期开始",en:"Ash Wednesday · Lent begins"},fest_p2:{hans:"特别篇《旷野四十日》・马太福音 4:1–11",en:"Special “Forty Days in the Wilderness” · Matthew 4:1–11"},fest_d3:{hans:"2月14、21、28日，3月7、14日（星期日）19:00",en:"Sundays 14, 21, 28 Feb & 7, 14 Mar · 19:00"},fest_t3:{hans:"大斋期五个主日",en:"Five Sundays of Lent"},fest_p3:{hans:"大斋期反思短篇 ×5（每主日一集）",en:"Five Lenten reflection shorts, one each Sunday"},fest_d4:{hans:"3月21日（星期日）19:00",en:"Sun 21 Mar · 19:00"},fest_t4:{hans:"棕枝主日",en:"Palm Sunday"},fest_p4:{hans:"《王进耶路撒冷》・马太福音 21:1–11",en:"“The King Enters Jerusalem” · Matthew 21:1–11"},fest_d5:{hans:"3月25日（星期四）19:00",en:"Thu 25 Mar · 19:00"},fest_t5:{hans:"设立圣餐日",en:"Maundy Thursday"},fest_p5:{hans:"《最后晚餐》・路加福音 22:14–20／约翰福音 13",en:"“The Last Supper” · Luke 22:14–20 / John 13"},fest_d6:{hans:"3月26日（星期五）19:00",en:"Fri 26 Mar · 19:00"},fest_t6:{hans:"受难日",en:"Good Friday"},fest_p6:{hans:"《十架上的爱》・路加福音 23:26–49",en:"“Love on the Cross” · Luke 23:26–49"},fest_d7:{hans:"3月27日（星期六）19:00",en:"Sat 27 Mar · 19:00"},fest_t7:{hans:"圣周六",en:"Holy Saturday"},fest_p7:{hans:"《等候的安息日》・马太福音 27:57–66",en:"“The Waiting Sabbath” · Matthew 27:57–66"},fest_d8:{hans:"3月28日（星期日）19:00",en:"Sun 28 Mar · 19:00"},fest_t8:{hans:"复活节",en:"Easter Sunday"},fest_p8:{hans:"《空坟墓的清晨》・马太福音 28:1–10",en:"“Morning at the Empty Tomb” · Matthew 28:1–10"},fest_d9:{hans:"5月6日（星期四）19:00",en:"Thu 6 May · 19:00"},fest_t9:{hans:"升天节",en:"Ascension Day"},fest_p9:{hans:"《祂必再来》・使徒行传 1:1–11",en:"“He Will Come Again” · Acts 1:1–11"},fest_d10:{hans:"5月9日（星期日）19:00",en:"Sun 9 May · 19:00"},fest_t10:{hans:"母亲节家庭特备",en:"Mother's Day family special"},fest_p10:{hans:"家庭特备节目（题目筹备中）",en:"Family special (title in preparation)"},fest_d11:{hans:"5月16日（星期日）19:00",en:"Sun 16 May · 19:00"},fest_t11:{hans:"五旬节",en:"Pentecost"},fest_p11:{hans:"《圣灵降临》・使徒行传 2:1–41",en:"“The Holy Spirit Comes” · Acts 2:1–41"},fest_d12:{hans:"5月23日（星期日）19:00",en:"Sun 23 May · 19:00"},fest_t12:{hans:"三一主日",en:"Trinity Sunday"},fest_p12:{hans:"三一主日特别篇・马太福音 28:16–20",en:"Trinity Sunday special · Matthew 28:16–20"},fest_d13:{hans:"6月20日（星期日）19:00",en:"Sun 20 Jun · 19:00"},fest_t13:{hans:"父亲节家庭特备",en:"Father's Day family special"},fest_p13:{hans:"家庭特备节目（题目筹备中）",en:"Family special (title in preparation)"},fest_d14:{hans:"10月31日（星期日）19:00",en:"Sun 31 Oct · 19:00"},fest_t14:{hans:"宗教改革纪念日",en:"Reformation Day"},fest_p14:{hans:"宗教改革纪念特别篇（题目筹备中）",en:"Reformation Day special (title in preparation)"},fest_d15:{hans:"11月1日（星期一）19:00",en:"Mon 1 Nov · 19:00"},fest_t15:{hans:"诸圣日",en:"All Saints' Day"},fest_p15:{hans:"诸圣日特别篇・希伯来书 12:1",en:"All Saints' special · Hebrews 12:1"},fest_d16:{hans:"11月21日（星期日）19:00",en:"Sun 21 Nov · 19:00"},fest_t16:{hans:"基督君王主日",en:"Christ the King Sunday"},fest_p16:{hans:"基督君王主日特别篇（题目筹备中）",en:"Christ the King special (title in preparation)"},fest_d17:{hans:"11月28日，12月5、12、19日（星期日）19:00",en:"Sundays 28 Nov & 5, 12, 19 Dec · 19:00"},fest_t17:{hans:"将临期四个主日",en:"Four Sundays of Advent"},fest_p17:{hans:"将临期四部曲：盼望／平安／喜乐／爱",en:"Advent series: Hope / Peace / Joy / Love"},fest_d18:{hans:"12月24日（星期五）19:00",en:"Fri 24 Dec · 19:00"},fest_t18:{hans:"平安夜",en:"Christmas Eve"},fest_p18:{hans:"平安夜特备・路加福音 2:1–20",en:"Christmas Eve special · Luke 2:1–20"},fest_d19:{hans:"12月25日（星期六）19:00",en:"Sat 25 Dec · 19:00"},fest_t19:{hans:"圣诞节",en:"Christmas Day"},fest_p19:{hans:"圣诞特备・路加福音 2",en:"Christmas special · Luke 2"},fest_d20:{hans:"12月26日（星期日）19:00",en:"Sun 26 Dec · 19:00"},fest_t20:{hans:"圣诞后主日",en:"Sunday after Christmas"},fest_p20:{hans:"圣诞后主日特别篇（题目筹备中）",en:"Sunday-after-Christmas special (title in preparation)"},fest_d21:{hans:"12月31日（星期五）19:00",en:"Fri 31 Dec · 19:00"},fest_t21:{hans:"除夕感恩",en:"New Year's Eve thanksgiving"},fest_p21:{hans:"除夕感恩特备（题目筹备中）",en:"Year-end thanksgiving special (title in preparation)"},fest_d22:{hans:"2028年1月1日（星期六）19:00",en:"Sat 1 Jan 2028 · 19:00"},fest_t22:{hans:"新年",en:"New Year's Day"},fest_p22:{hans:"新年祝福特备（题目筹备中）",en:"New Year blessing special (title in preparation)"},
 xmas_eyebrow:{hans:"圣诞特辑专区 Christmas Special",en:"Christmas Special"},
 xmas_h2:{hans:"《耶稣生平》<em>圣诞特辑</em>",en:"“The Life of Jesus” <em>Christmas Special</em>"},
 xmas_sub:{hans:"节期特别系列率先推出 3 集圣诞特辑：天使报喜讯、伯利恒之夜、牧羊人与东方博士。晨光小羊旁白，温暖 3D 造型，全家适合。<b style=\"color:var(--gold2)\">3 集已经公开播出</b>（2026 年 12 月 25–27 日每日早上 8 点），可以去 YouTube 频道重温。",
@@ -4913,6 +5071,7 @@ window.ML_SCHED_DESC_I18N={
   /* 頁尾快速連結 */
   const FOOT={"#launch":{hans:"开台节目表",en:"Launch schedule"},
     "#christmas":{hans:"圣诞特辑专区（3 集已公开）",en:"Christmas special (3 episodes public)"},
+    "#festivals":{hans:"2027 基督教节期节目表",en:"2027 Christian festival schedule"},
     "#plan365":{hans:"365日读经之旅",en:"365-Day Bible Journey"},
     "#series":{hans:"节目库（九大系列）",en:"Library (nine series)"},
     "#progress":{hans:"制作进度",en:"Production progress"},
