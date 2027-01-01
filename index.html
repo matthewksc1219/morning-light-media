@@ -1207,6 +1207,8 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
       <p id="tvcMeta" style="opacity:.85;line-height:1.7"></p>
       <p style="margin:20px 0 8px"><a id="tvcDownload" class="btn gold small" href="#" download aria-label="下載今日經文卡圖片">⬇ 下載經文卡圖片</a></p>
       <p style="opacity:.85;margin:0 0 14px">撳掣即下載 PNG 圖片，可保存或分享；手機亦可長按右邊圖片保存。</p>
+      <p style="margin:0 0 8px"><a id="tvcWorksheet" class="btn glass small" href="#" target="_blank" rel="noopener" aria-label="下載今日經文字帖">✏️ 下載經文字帖（兒童／青少年／長者版）</a></p>
+      <p style="opacity:.85;margin:0 0 14px">字帖可列印或另存 PDF，每日跟經文自動更新。</p>
       <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,233,189,.45);border-radius:18px;padding:16px;margin:16px 0">
         <label for="tvcDatePick" style="display:block;font-size:20px;font-weight:700;color:#ffe9bd;margin-bottom:10px">過往經文回顧 · 揀日期</label>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -5036,6 +5038,7 @@ window.ML_SCHED_DESC_I18N={
   const img=$("tvcImg");img.src=e.image;img.alt=e.image_alt||("經文卡 "+e.reference);
   const dl=$("tvcDownload");dl.href=e.image;dl.setAttribute("download","晨光傳播-經文卡-"+e.date+".svg");
   dl.setAttribute("aria-label","下載 "+e.date+" 經文卡圖片");
+  const ws=$("tvcWorksheet");if(ws){if(e.worksheet){ws.href=e.worksheet;ws.style.display="";ws.setAttribute("aria-label","下載 "+e.date+" 經文字帖");}else{ws.style.display="none";}}
   const pick=$("tvcDatePick");pick.value=e.date;
   if(entries.length){pick.min=entries[entries.length-1].date;pick.max=entries[0].date;}
   const i=entries.indexOf(e);
