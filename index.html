@@ -1212,30 +1212,47 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
   </div>
 
 
-  <section id="today-verse-card" aria-label="今日經文卡"><div class="wrap">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center;background:linear-gradient(135deg,#16264d,#7a4a6d);color:#fff;border-radius:28px;padding:32px;margin:28px 0">
-      <div><div class="eyebrow" style="color:#ffe9bd">今日經文卡 · Daily Verse</div>
-      <p id="tvcDate" style="opacity:.9">載入中…</p>
-      <p id="tvcVerse" style="font-size:clamp(28px,4vw,44px);line-height:1.5;font-weight:700"></p>
-      <p id="tvcRef" style="color:#ffe9bd;font-size:20px"></p>
-      <p id="tvcMeta" style="opacity:.85;line-height:1.7"></p>
-      <p style="margin:20px 0 8px"><a id="tvcDownload" class="btn gold small" href="#" download aria-label="下載今日經文卡圖片">⬇ 下載經文卡圖片</a></p>
-      <p style="opacity:.85;margin:0 0 14px">撳掣即下載 PNG 圖片，可保存或分享；手機亦可長按右邊圖片保存。</p>
-      <p style="margin:0 0 8px"><a id="tvcWorksheet" class="btn glass small" href="#" target="_blank" rel="noopener" aria-label="下載今日經文字帖">✏️ 下載經文字帖（兒童／青少年／長者版）</a></p>
-      <p style="opacity:.85;margin:0 0 14px">字帖可列印或另存 PDF，每日跟經文自動更新。</p>
-      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,233,189,.45);border-radius:18px;padding:16px;margin:16px 0">
-        <label for="tvcDatePick" style="display:block;font-size:20px;font-weight:700;color:#ffe9bd;margin-bottom:10px">過往經文回顧 · 揀日期</label>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-          <button type="button" id="tvcPrev" class="btn glass small" aria-label="睇前一日經文">← 前一日</button>
-          <input type="date" id="tvcDatePick" aria-label="選擇經文日期" style="font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #ffe9bd;background:#fff;color:#16264d">
-          <button type="button" id="tvcNext" class="btn glass small" aria-label="睇後一日經文">後一日 →</button>
-          <button type="button" id="tvcToday" class="btn gold small">返去今日</button>
-        </div>
-        <p id="tvcPickMsg" role="status" aria-live="polite" style="margin:10px 0 0;opacity:.92"></p>
+  <section id="today-verse-card" aria-label="今日經文"><div class="wrap">
+    <div style="position:relative;border-radius:28px;overflow:hidden;margin:28px 0;color:#fff;background:#16264d">
+      <img id="tvcImg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:.55" loading="lazy">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,38,.25),rgba(10,16,38,.88) 78%)"></div>
+      <div style="position:relative;padding:clamp(28px,6vw,64px);max-width:860px">
+        <div class="eyebrow" style="color:#ffe9bd">今日經文 · Daily Verse</div>
+        <p id="tvcDate" style="opacity:.92;font-size:19px;margin:8px 0">載入中…</p>
+        <h2 id="tvcRef" style="font-size:clamp(38px,7vw,68px);line-height:1.15;margin:6px 0 14px;color:#fff"></h2>
+        <p id="tvcVerse" style="font-size:clamp(24px,3.6vw,36px);line-height:1.65;font-weight:700;margin:0 0 18px"></p>
+        <p id="tvcMeta" style="opacity:.88;line-height:1.7;margin:0 0 22px"></p>
+        <p style="display:flex;flex-wrap:wrap;gap:10px;margin:0">
+          <a id="tvcChapter" class="btn gold small" href="#bible">📖 閱讀全章</a>
+          <a id="tvcVideo" class="btn glass small" href="#" target="_blank" rel="noopener">▶ 睇《每日一節》</a>
+          <button type="button" id="tvcShare" class="btn glass small">💌 分享信心卡</button>
+          <a id="tvcDownload" class="btn glass small" href="#" download aria-label="下載今日經文卡圖片">⬇ 下載經文卡</a>
+          <a id="tvcWorksheet" class="btn glass small" href="#" target="_blank" rel="noopener" aria-label="下載今日經文字帖">✏️ 經文字帖</a>
+        </p>
       </div>
-      <div id="tvcRecent" style="opacity:.95;line-height:1.8"></div></div>
-      <img id="tvcImg" alt="" style="width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:20px;justify-self:center" loading="lazy">
-    </div></div></section>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:0 0 28px">
+      <div style="background:linear-gradient(135deg,#fff8ea,#ffeecb);color:#3a2a08;border:1px solid #e8c87a;border-radius:22px;padding:26px">
+        <h3 style="margin:0 0 12px;font-size:24px">🌅 靈修反思</h3>
+        <p id="tvcDevotion" style="font-size:19px;line-height:1.9;margin:0"></p>
+      </div>
+      <div style="background:linear-gradient(135deg,#16264d,#3a2a5d);color:#fff;border-radius:22px;padding:26px">
+        <h3 style="margin:0 0 12px;font-size:24px;color:#ffe9bd">🙏 今日禱告</h3>
+        <p id="tvcPrayer" style="font-size:19px;line-height:1.9;margin:0"></p>
+      </div>
+    </div>
+    <div style="background:rgba(22,38,77,.06);border:1px solid rgba(232,200,122,.7);border-radius:22px;padding:22px;margin:0 0 28px">
+      <label for="tvcDatePick" style="display:block;font-size:21px;font-weight:700;margin-bottom:12px">過往經文回顧 · 揀日期</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <button type="button" id="tvcPrev" class="btn glass small" aria-label="睇前一日經文">← 前一日</button>
+        <input type="date" id="tvcDatePick" aria-label="選擇經文日期" style="font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #e8c87a;background:#fff;color:#16264d">
+        <button type="button" id="tvcNext" class="btn glass small" aria-label="睇後一日經文">後一日 →</button>
+        <button type="button" id="tvcToday" class="btn gold small">返去今日</button>
+      </div>
+      <p id="tvcPickMsg" role="status" aria-live="polite" style="margin:12px 0 0"></p>
+      <div id="tvcRecent" style="line-height:1.8;margin-top:14px"></div>
+    </div>
+  </div></section>
 
   <section id="promo" aria-label="晨光傳播頻道宣傳片" data-i18n-aria="aria_trailer"><div class="wrap">
     <div class="promo-grid">
@@ -5197,7 +5214,7 @@ window.ML_SCHED_DESC_I18N={
   const isToday=e.date===hktToday();
   $("tvcDate").textContent=fmt(e.date)+(isToday?" · 今日經文":(e.date<hktToday()?" · 過往經文回顧":" · 經文卡"));
   $("tvcVerse").textContent="「"+e.verse+"」";
-  $("tvcRef").textContent="— "+e.reference;
+  $("tvcRef").textContent=e.reference;
   const meta=$("tvcMeta");meta.textContent="";
   meta.append("譯本："+(e.translation||""));meta.append(document.createElement("br"));
   meta.append("圖來源："+(e.image_source||""));meta.append(document.createElement("br"));
@@ -5207,6 +5224,10 @@ window.ML_SCHED_DESC_I18N={
   const img=$("tvcImg");img.src=e.image;img.alt=e.image_alt||("經文卡 "+e.reference);
   const dl=$("tvcDownload");dl.href=e.image;dl.setAttribute("download","晨光傳播-經文卡-"+e.date+".svg");
   dl.setAttribute("aria-label","下載 "+e.date+" 經文卡圖片");
+  $("tvcDevotion").textContent=e.devotion||"慢慢讀一次今日經文，諗下神今日想同你講咩；將一句最觸動你嘅說話，記喺心入面，帶住行今日嘅路。";
+  $("tvcPrayer").textContent=e.prayer||"主啊，多謝祢今日嘅話語。求祢幫助我將經文活出嚟，陪我行今日每一步。奉主耶穌名求，阿們。";
+  const ch=$("tvcChapter");ch.textContent="📖 閱讀全章"+(e.chapter?"（"+e.chapter+"）":"");
+  const vd=$("tvcVideo");if(e.source_url&&/youtu/.test(e.source_url)){vd.href=e.source_url;vd.style.display="";}else{vd.style.display="none";}
   const ws=$("tvcWorksheet");if(ws){if(e.worksheet){ws.href=e.worksheet;ws.style.display="";ws.setAttribute("aria-label","下載 "+e.date+" 經文字帖");}else{ws.style.display="none";}}
   const pick=$("tvcDatePick");pick.value=e.date;
   if(entries.length){pick.min=entries[entries.length-1].date;pick.max=entries[0].date;}
@@ -5219,6 +5240,7 @@ window.ML_SCHED_DESC_I18N={
     b.style.background=on?"#ffe9bd":"rgba(255,255,255,.14)";b.style.color=on?"#16264d":"#fff";b.style.fontWeight=on?"700":"400";});
   try{const u=new URL(location.href);u.searchParams.set("verse",e.date);history.replaceState(null,"",u);}catch(err){}
  }
+ const shareBtn=$("tvcShare");if(shareBtn)shareBtn.addEventListener("click",async()=>{if(!current)return;const text="今日經文｜"+current.reference+"\n「"+current.verse+"」\n晨光傳播 Morning Light Media";const url=location.origin+location.pathname+"?verse="+current.date+"#today-verse-card";try{if(navigator.share){await navigator.share({title:"晨光傳播今日經文",text,url});}else{await navigator.clipboard.writeText(text+"\n"+url);$("tvcPickMsg").textContent="信心卡文字同連結已複製，可以貼上分享。";}}catch(err){}});
  function renderList(){
   const box=$("tvcRecent");box.textContent="";
   const h=document.createElement("strong");h.textContent="全部經文回顧（"+entries.length+" 日，撳日期即睇）";box.append(h,document.createElement("br"));
