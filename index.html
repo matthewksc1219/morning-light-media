@@ -1412,6 +1412,16 @@ html[lang="en"] .floatnav a{padding-left:15px;padding-right:15px}
     </div>
   </div></section>
 
+  
+  <section id="reflections" aria-label="每日反思文件下載"><div class="wrap">
+    <div class="sec-head rv"><div><div class="eyebrow">每日靈修配套</div><h2>📝 每日反思文件</h2></div>
+    <p class="sub">跟住每日節目一齊用：原創反思、反思問題同祈禱，可列印或另存 PDF，個人靈修、小組都啱用。每日朝早自動更新。</p></div>
+    <div class="prelaunch-grid">
+      <div class="card prelaunch-card rv"><span class="when">每日 06:00</span><h3>《365日讀經之旅》反思文件</h3><p id="refl365Meta">今日：第1日 · 創世記 1–3</p><a class="btn gold small" id="refl365Btn" href="reading365/2027/01/2027-01-01-day001-reflection.html">⬇ 下載今日反思文件</a></div>
+      <div class="card prelaunch-card rv"><span class="when">每日 07:00</span><h3>《聖經速讀》反思文件</h3><p id="reflSuduMeta">今日：第1日 · 創世記 第1章</p><a class="btn gold small" id="reflSuduBtn" href="sudu/2027/01/2027-01-01-gen01-reflection.html">⬇ 下載今日反思文件</a></div>
+    </div>
+  </div></section>
+
   <section class="audience" aria-label="按對象選擇" data-i18n-aria="aria_audience">
     <div class="wrap">
       <div class="sec-head rv">
@@ -5103,6 +5113,12 @@ window.ML_SCHED_DESC_I18N={
  load(true).catch(()=>{$("tvcDate").textContent="經文卡暫時載入唔到，請稍後再試。";});
  setInterval(()=>{load(false).catch(()=>{});},30*60*1000);
 })();
+</script>
+
+<script>
+(function(){function hkt(){return new Date(Date.now()+8*3600*1000).toISOString().slice(0,10);}
+ function upd(idx,btn,meta){fetch(idx,{cache:"no-store"}).then(r=>r.json()).then(d=>{const t=hkt();const e=d.entries.find(x=>x.date===t)||d.entries[0];if(!e)return;const b=document.getElementById(btn),m=document.getElementById(meta);if(b)b.href=e.reflection;if(m)m.textContent=(e.date===t?"今日":"最新")+"：第"+e.day+"日 · "+e.range+"（"+e.date+"）";}).catch(()=>{});}
+ upd("reading365/index.json","refl365Btn","refl365Meta");upd("sudu/index.json","reflSuduBtn","reflSuduMeta");})();
 </script>
 </body>
 </html>
