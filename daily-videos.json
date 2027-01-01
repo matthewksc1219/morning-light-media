@@ -1,0 +1,38 @@
+{
+  "date": "2027-01-01",
+  "timezone": "Asia/Hong_Kong",
+  "updated_at": "2027-01-01T12:09:21+08:00",
+  "channel": "晨光傳播",
+  "channel_url": "https://www.youtube.com/@MorningLightMediaHK",
+  "website": "https://matthewksc1219.github.io/morning-light-media/",
+  "programs": {
+    "reading365": {
+      "name": "365日讀經之旅",
+      "title": "《365日讀經之旅》第1日｜創世記1-3章｜每日讀經",
+      "publish_time_hkt": "06:00",
+      "video_id": "6MNtZA4RnUc",
+      "url": "https://youtu.be/6MNtZA4RnUc",
+      "status": "available",
+      "verified_open": true
+    },
+    "bible_sudu": {
+      "name": "聖經速讀",
+      "title": "《聖經速讀》EP01｜創世記01｜起初上帝創造天地",
+      "publish_time_hkt": "07:00",
+      "video_id": "v_6HwzlLe-c",
+      "url": "https://youtu.be/v_6HwzlLe-c",
+      "status": "available",
+      "verified_open": true
+    },
+    "daily_verse": {
+      "name": "每日一節",
+      "title": "《每日一節》EP01｜以賽亞書43章19節｜神要做新事",
+      "publish_time_hkt": "08:00",
+      "video_id": "ucIdaoRnP5I",
+      "url": "https://youtu.be/ucIdaoRnP5I",
+      "status": "available",
+      "verified_open": true
+    }
+  },
+  "note": "status=available已核實開到；scheduled已排程未播；unavailable未核實唔好用舊連結"
+}
